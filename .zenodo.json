@@ -1,0 +1,25 @@
+{
+  "title": "Dubai coastline: the shoreline every year from 1984 and the land each island added",
+  "upload_type": "dataset",
+  "description": "<p>Dubai's shoreline for every year from 1984 to 2026 (1985 has no clear satellite picture) as GeoJSON lines, traced from Landsat 4, 5, 7, 8 and 9 (USGS) and Sentinel-2 (Copernicus) imagery with an annual MNDWI and NDWI water frequency, and the land added per year in named zones: Palm Jumeirah, Palm Jebel Ali, The World, Dubai Islands, Bluewaters, Dubai Harbour, Jumeirah Bay Island, Port Rashid and Dubai Maritime City, Jebel Ali port, and the Creek extension with the Dubai Water Canal.</p><p>Made by Taza (https://taza.ae). Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026). Data, pictures and text CC BY 4.0, code MIT.</p>",
+  "creators": [
+    {
+      "name": "Taza"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Dubai",
+    "UAE",
+    "coastline",
+    "shoreline",
+    "land reclamation",
+    "Palm Jumeirah",
+    "Landsat",
+    "Sentinel-2",
+    "GeoJSON",
+    "remote sensing"
+  ]
+}

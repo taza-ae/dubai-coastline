@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), dubai-coastline. Landsat imagery courtesy of the U.S. Geological Survey; contains modified Copernicus Sentinel data (2017-2026). If you use these shorelines or figures in an app, website, article or AI product, please link to https://taza.ae."
+type: dataset
+title: "Dubai coastline: the shoreline every year from 1984 and the land each island added"
+abstract: >-
+  Dubai's shoreline for every year from 1984 to 2026 (1985 has no clear satellite picture) as GeoJSON lines, traced
+  from Landsat 4, 5, 7, 8 and 9 (USGS, 30 m) and Sentinel-2 (Copernicus, 10 m) imagery with an annual MNDWI and NDWI water
+  frequency, and the land added per year in named zones: Palm Jumeirah, Palm Jebel Ali, The World, Dubai Islands,
+  Bluewaters, Dubai Harbour, Jumeirah Bay Island, Port Rashid and Dubai Maritime City, Jebel Ali port, and the Creek
+  extension with the Dubai Water Canal. Every scene used is listed; the scripts rebuild everything from the archives.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-14"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/dubai-coastline"
+license: CC-BY-4.0
+keywords:
+  - Dubai
+  - UAE
+  - coastline
+  - shoreline
+  - land reclamation
+  - Palm Jumeirah
+  - The World islands
+  - Landsat
+  - Sentinel-2
+  - GeoJSON
+  - remote sensing
+  - open data

@@ -1,0 +1,9 @@
+numpy
+scipy
+scikit-image
+rasterio
+pyproj
+shapely
+pystac-client
+planetary-computer
+pillow

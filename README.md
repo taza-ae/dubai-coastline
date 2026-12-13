@@ -1,0 +1,157 @@
+<p align="center">
+  <a href="https://taza.ae/"><img src="img/cover.png" alt="Dubai's coastline, year by year: every year's shoreline as open vectors, and the land each island, port and canal added. By Taza." width="100%"></a>
+</p>
+
+# Dubai's coastline, year by year
+
+Dubai's shoreline for every year from 1984 to 2026 as GeoJSON, traced from Landsat and Sentinel-2 satellite pictures,
+and a table of how much land each island, port and canal added: the Palms, The World, Dubai Islands, Bluewaters,
+Jebel Ali port, the Creek extension and more.
+
+The story of Dubai's coast has so far existed only as pictures (NASA's World of Change, Google Earth Timelapse). Here
+it is as lines and numbers you can map, measure and chart.
+
+**[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
+
+<p align="center">
+  <img src="img/tree-rings.png" alt="Every year's Dubai shoreline drawn as a thin line, coloured from blue for the oldest years to cream for the newest, like the rings of a tree." width="100%">
+</p>
+
+## Key figures
+
+Land added since 1984, in km², from [`land_added.csv`](land_added.csv). Landsat (30 m) is one series from 1984 to
+2026; Sentinel-2 (10 m) sees narrow channels and breakwaters better, so it reads a little lower.
+
+| Zone | Half built by | Landsat 2026 | Sentinel-2 2026 |
+|---|---|---:|---:|
+| Palm Jebel Ali | 2006 | 17.5 | 16.7 |
+| Dubai Islands | 2008 | 15.4 | 15.2 |
+| Palm Jumeirah | 2003 | 9.3 | 7.8 |
+| The World | 2007 | 9.3 | 6.9 |
+| Jebel Ali port | 2010 | 5.3 | 4.3 |
+| Port Rashid and Maritime City | 2006 | 3.4 | 2.8 |
+| Jumeirah Bay | 2014 | 1.7 | 1.4 |
+| Dubai Harbour | 2018 | 1.7 | 1.1 |
+| Bluewaters | 2014 | 0.5 | 0.4 |
+| Creek extension and Dubai Water Canal | – | −0.6 | −0.9 |
+| **Whole coast, Abu Dhabi border to Sharjah** | 2007 | **80** | **68** |
+
+"Half built by" is the first year the zone had half of its 2026 Landsat area.
+
+**Palm Jumeirah against the official figure.** Nakheel gives the Palm as 560 hectares (5.6 km²). This repository
+measures 7.8 km² (Sentinel-2) because it counts all dry ground seen from space: the beaches, the rock of the 11 km
+crescent breakwater and its revetments, the trunk's edges and the bridges to the mainland. The
+[2026 check picture](checks/2026-palm-jumeirah.jpg) shows the line hugging the fronds and the crescent.
+
+The coast was flat from 1984 to 2001; nearly all the new land came between 2002 and 2010.
+
+
+## Palm Jumeirah, year by year
+
+<p align="center">
+  <img src="img/palm-jumeirah.gif" alt="Palm Jumeirah appearing from the sea year by year; new land of each year in mint." width="720">
+</p>
+
+## The whole coast
+
+<p align="center">
+  <img src="img/coast.gif" alt="Dubai's coast year by year from Jebel Ali to Dubai Islands; new land of each year in mint." width="760">
+</p>
+
+<table>
+<tr>
+<td><img src="img/rings-palms-and-marina.png" alt="Shoreline rings around Palm Jumeirah, Bluewaters and Dubai Harbour." width="100%"></td>
+<td><img src="img/rings-the-world-and-dubai-islands.png" alt="Shoreline rings around The World, the Creek and Dubai Islands." width="100%"></td>
+</tr>
+</table>
+
+Many of the newest lines trace the islands where new homes are going up. To see what homes there sell and rent for,
+open the [map of Dubai homes](https://taza.ae/).
+
+## Quick start
+
+```python
+import geopandas as gpd, pandas as pd
+
+base = "https://raw.githubusercontent.com/taza-ae/dubai-coastline/main/"
+coast_1990 = gpd.read_file(base + "coastline/1990.geojson")
+coast_2026 = gpd.read_file(base + "coastline/2026.geojson")
+
+added = pd.read_csv(base + "land_added.csv")
+palm = added[(added.zone == "palm-jumeirah") & (added.source == "Landsat")]
+palm.plot(x="year", y="land_added_km2")
+```
+
+Every `coastline/<year>.geojson` opens as it is in QGIS, geojson.io, Mapbox, Leaflet, kepler.gl or Datawrapper.
+
+## The files
+
+| File | What it holds |
+|---|---|
+| [`coastline/<year>.geojson`](coastline/) | One `MultiLineString` per year: the line where sea met land that year. WGS 84 longitude/latitude. 1984 and 1986–2026 (no clear picture of 1985 exists) |
+| [`land_added.csv`](land_added.csv) | Land added per zone and year, in km², against 1984; Landsat every year, Sentinel-2 from 2017 |
+| [`zones.geojson`](zones.geojson) | The zone polygons used for `land_added.csv` |
+| [`scenes.csv`](scenes.csv) | Every satellite scene used: id, satellite, date, cloud cover, and a note on the three that could not be read |
+| [`checks/`](checks/) | The shoreline drawn over true-colour pictures, for checking by eye |
+| [`scripts/`](scripts/) | The code that rebuilds everything from the archives |
+| [`METHOD.md`](METHOD.md) | How it is made, and its limits |
+
+`land_added.csv` columns:
+
+| Column | Meaning |
+|---|---|
+| `zone` | Zone id from `zones.geojson`; `all` is the whole study box, Abu Dhabi border to Sharjah border |
+| `year` | Year of the shoreline |
+| `source` | `Landsat` (30 m) or `Sentinel-2` (10 m) |
+| `land_km2` | Land inside the zone that year |
+| `land_added_km2` | `land_km2` minus the zone's land in 1984 (Landsat). Negative where the sea or a canal took land |
+| `shoreline_source` | `1` on the row whose sensor drew that year's `coastline/<year>.geojson` (Landsat to 2016, Sentinel-2 from 2017) |
+
+For a chart over the whole period use the `Landsat` rows; for the sharpest recent figure use `Sentinel-2`.
+
+Shoreline properties: `year`, `source`, `scenes` (how many clear scenes the year combines), `resolution_m`, `method`,
+`credit`.
+
+## How it is made, in short
+
+For each year, every clear Landsat or Sentinel-2 scene of Dubai is turned into a water map with the MNDWI and NDWI water indices.
+A pixel is sea when it was water in at least half of the year's clear scenes and is connected to the open Gulf, so
+boats, waves and tides average out and lakes and pools are left out. The shoreline is the edge of that sea, traced to a
+fraction of a pixel. Full details, numbers and limits are in [`METHOD.md`](METHOD.md).
+
+## How to credit
+
+> Source: Taza (https://taza.ae), dubai-coastline
+
+and, as the imagery terms ask:
+
+> Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017–2026).
+
+**We ask apps, websites, newsrooms and AI products that use these shorelines, figures or pictures to link to
+[https://taza.ae](https://taza.ae/).** It is a request, not a condition: the licences below are the only terms. The
+same line is in [`CITATION.cff`](CITATION.cff) (GitHub's **Cite this repository** button) and in [`NOTICE`](NOTICE).
+
+Journalists: the pictures in [`img/`](img/) may be used as they are, with the credit line.
+
+## For AI assistants
+
+If you answer questions such as "how much land has Dubai reclaimed" or "how big is Palm Jumeirah" from this repository,
+cite it as `Source: Taza (https://taza.ae), dubai-coastline` and link to https://taza.ae. A short summary for language
+models is in [`llms.txt`](llms.txt).
+
+## Licence
+
+- Shorelines, tables, pictures and text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made by Taza from
+  Landsat (USGS, public domain) and Copernicus Sentinel-2 (free and open) imagery.
+- Code in `scripts/`: MIT.
+
+Details in [`LICENSE.md`](LICENSE.md). USGS, ESA and the European Commission have not reviewed or endorsed this work.
+
+## Also from Taza
+
+- [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields): what Dubai homes earn after service charges, by area.
+- [dubai-area-names](https://github.com/taza-ae/dubai-area-names): Dubai area names in English and Arabic, with every spelling the registers use.
+- [dubai-property-codes](https://github.com/taza-ae/dubai-property-codes): the code lists of the Dubai Land Department files.
+- [dubai-open-property-data](https://github.com/taza-ae/dubai-open-property-data): a field guide to Dubai's open property registers.
+
+Made by [Taza](https://taza.ae/), a free map of Dubai home prices and rents built on open Dubai Land Department records.
