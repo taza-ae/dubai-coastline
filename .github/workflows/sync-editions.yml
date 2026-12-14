@@ -1,0 +1,55 @@
+# Copies each new release of this repository to its Hugging Face and Kaggle editions.
+# Needs repository secrets HF_TOKEN, KAGGLE_USERNAME and KAGGLE_KEY (or KAGGLE_API_TOKEN).
+# Without them the job says so and stops, and the run still passes.
+name: Sync Hugging Face and Kaggle editions
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      DATASET: dubai-coastline
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      EDITIONS_DIR: .github/editions
+      BUILD_DIR: ${{ github.workspace }}/../editions-build
+    steps:
+      - name: Check that the tokens are set
+        id: tokens
+        run: |
+          if [ -n "$HF_TOKEN" ] && [ -n "$KAGGLE_USERNAME" ] && { [ -n "$KAGGLE_KEY" ] || [ -n "$KAGGLE_API_TOKEN" ]; }; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tokens are not set in this repository's secrets: nothing to sync."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.tokens.outputs.ready == 'true'
+        uses: actions/checkout@v4
+      - if: steps.tokens.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.tokens.outputs.ready == 'true'
+        run: pip install --quiet "huggingface_hub==1.8.0" "kaggle==1.7.4.5" "nbformat==5.10.4" pillow
+      - if: steps.tokens.outputs.ready == 'true'
+        name: Build, upload and check
+        run: |
+          python .github/editions/sync.py "$DATASET" --src . \
+            --ref "${{ github.event.release.tag_name || github.ref_name }}" \
+            --upload hf,kaggle --check
+      - if: steps.tokens.outputs.ready == 'true'
+        name: Starter notebook on Kaggle
+        continue-on-error: true
+        run: |
+          python .github/editions/sync.py "$DATASET" --src . \
+            --ref "${{ github.event.release.tag_name || github.ref_name }}" \
+            --upload notebook

@@ -1,0 +1,25 @@
+{
+  "name": "dubai-coastline",
+  "github": "taza-ae/dubai-coastline",
+  "doi": "",
+  "title": "Dubai Coastline Every Year Since 1984",
+  "subtitle": "Dubai's shoreline per year as GeoJSON and the land each island and port added",
+  "pretty_name": "Dubai coastline, year by year",
+  "licence": {
+    "hf": {"license": "cc-by-4.0"},
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": ["land_added.csv", "scenes.csv", "zones.geojson", "coastline/*.geojson", "checks/*.jpg", "METHOD.md", "LICENSE.md", "NOTICE", "CHANGELOG.md", "CITATION.cff", "llms.txt"],
+  "hf_images": ["img/tree-rings.png", "img/palm-jumeirah.gif"],
+  "cover": ".github/social-preview.png",
+  "hf_tags": ["dubai", "uae", "coastline", "shoreline", "land-reclamation", "remote-sensing", "landsat", "sentinel-2", "geojson", "geospatial", "open-data", "tabular"],
+  "hf_size": "1K<n<10K",
+  "hf_configs": [
+    {"config_name": "land_added", "data_files": "land_added.csv", "default": true},
+    {"config_name": "scenes", "data_files": "scenes.csv"}
+  ],
+  "kaggle_keywords": ["geography", "earth and nature", "geospatial analysis", "asia", "tabular", "real estate"],
+  "notebook_title": "Dubai coastline: starter notebook",
+  "credit_line": "Source: Taza (https://taza.ae), dubai-coastline"
+}
