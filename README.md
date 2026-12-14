@@ -93,6 +93,7 @@ Every `coastline/<year>.geojson` opens as it is in QGIS, geojson.io, Mapbox, Lea
 | [`zones.geojson`](zones.geojson) | The zone polygons used for `land_added.csv` |
 | [`scenes.csv`](scenes.csv) | Every satellite scene used: id, satellite, date, cloud cover, and a note on the three that could not be read |
 | [`checks/`](checks/) | The shoreline drawn over true-colour pictures, for checking by eye |
+| [`figures/`](figures/) | Plain SVG maps and a chart for encyclopaedias, CC BY 4.0 (see below) |
 | [`scripts/`](scripts/) | The code that rebuilds everything from the archives |
 | [`METHOD.md`](METHOD.md) | How it is made, and its limits |
 
@@ -111,6 +112,21 @@ For a chart over the whole period use the `Landsat` rows; for the sharpest recen
 
 Shoreline properties: `year`, `source`, `scenes` (how many clear scenes the year combines), `resolution_m`, `method`,
 `credit`.
+
+## Figures for encyclopaedias
+
+Plain, unbranded SVG versions for Wikipedia, Wikimedia Commons, textbooks and news graphics, in [`figures/`](figures/):
+
+| File | What it shows |
+|---|---|
+| [`Dubai_coastline_1984_and_2026.svg`](figures/Dubai_coastline_1984_and_2026.svg) | Map of the 1984 and 2026 shorelines, land made from the sea and land dug out to water |
+| [`Palm_Jumeirah_construction_2001-2026.svg`](figures/Palm_Jumeirah_construction_2001-2026.svg) | Palm Jumeirah in 2001, 2002, 2003, 2005, 2008 and 2026 |
+| [`Palm_Jebel_Ali_construction_2003-2026.svg`](figures/Palm_Jebel_Ali_construction_2003-2026.svg) | Palm Jebel Ali in 2003, 2004, 2005, 2006, 2008 and 2026 |
+| [`Dubai_land_reclamation_1984-2026.svg`](figures/Dubai_land_reclamation_1984-2026.svg) | Chart of land added since 1984, whole coast and five projects (Landsat rows of `land_added.csv`) |
+
+They are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); attribution: **Taza (https://taza.ae)**,
+with the imagery credits above. The chart rebuilds from `land_added.csv` with `python figures/build_chart.py`; the maps are
+drawn from the yearly sea masks that `scripts/build.py` leaves in its cache.
 
 ## How it is made, in short
 
@@ -143,7 +159,7 @@ models is in [`llms.txt`](llms.txt).
 
 - Shorelines, tables, pictures and text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made by Taza from
   Landsat (USGS, public domain) and Copernicus Sentinel-2 (free and open) imagery.
-- Code in `scripts/`: MIT.
+- Code in `scripts/` and `figures/build_chart.py`: MIT.
 
 Details in [`LICENSE.md`](LICENSE.md). USGS, ESA and the European Commission have not reviewed or endorsed this work.
 

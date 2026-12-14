@@ -4,7 +4,7 @@ This repository has two parts under two licences. Both allow any use, commercial
 
 ## 1. The data, pictures and text: CC BY 4.0
 
-The shorelines in `coastline/`, `land_added.csv`, `zones.geojson`, `scenes.csv`, the pictures in `img/` and `checks/`,
+The shorelines in `coastline/`, `land_added.csv`, `zones.geojson`, `scenes.csv`, the pictures in `img/`, `checks/` and `figures/`,
 and the prose of this repository (`README.md`, `METHOD.md`, `CHANGELOG.md`, `llms.txt`) are made by Taza
 (https://taza.ae/) and released under the **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
@@ -23,7 +23,7 @@ Neither USGS, ESA nor the European Commission has reviewed or endorsed this work
 
 ## 2. The code: MIT
 
-The scripts in `scripts/` are released under the MIT licence:
+The scripts in `scripts/` and `figures/build_chart.py` are released under the MIT licence:
 
 > Copyright (c) 2026 Taza (https://taza.ae)
 >

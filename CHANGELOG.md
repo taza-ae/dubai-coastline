@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `figures/`: three SVG maps (the coast in 1984 and 2026, Palm Jumeirah 2001–2026, Palm Jebel Ali 2003–2026) and an SVG
+  chart of land added since 1984, plain and unbranded for encyclopaedias, CC BY 4.0; `figures/build_chart.py` rebuilds the chart.
+  No data changed.
+
 ## v1.0.0 — 14 December 2026
 
 First release.
