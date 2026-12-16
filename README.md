@@ -123,10 +123,16 @@ Plain, unbranded SVG versions for Wikipedia, Wikimedia Commons, textbooks and ne
 | [`Palm_Jumeirah_construction_2001-2026.svg`](figures/Palm_Jumeirah_construction_2001-2026.svg) | Palm Jumeirah in 2001, 2002, 2003, 2005, 2008 and 2026 |
 | [`Palm_Jebel_Ali_construction_2003-2026.svg`](figures/Palm_Jebel_Ali_construction_2003-2026.svg) | Palm Jebel Ali in 2003, 2004, 2005, 2006, 2008 and 2026 |
 | [`Dubai_land_reclamation_1984-2026.svg`](figures/Dubai_land_reclamation_1984-2026.svg) | Chart of land added since 1984, whole coast and five projects (Landsat rows of `land_added.csv`) |
+| [`The_World_(archipelago)_construction_2003-2026.svg`](figures/The_World_%28archipelago%29_construction_2003-2026.svg) | The World islands in 2003, 2004, 2005, 2006, 2008 and 2026 |
+| [`Dubai_Islands_construction_2004-2026.svg`](figures/Dubai_Islands_construction_2004-2026.svg) | Dubai Islands (formerly Deira Islands, Palm Deira) in 2004, 2005, 2006, 2007, 2008 and 2026 |
+| [`Dubai_Water_Canal_2012_and_2026.svg`](figures/Dubai_Water_Canal_2012_and_2026.svg) | Open water around the Dubai Water Canal before (2012) and after (2026) it was cut |
+| [`Dubai_Creek_extension_2004-2026.svg`](figures/Dubai_Creek_extension_2004-2026.svg) | The inner end of Dubai Creek in 2004, 2008, 2012 and 2026: its extension through Business Bay to the canal |
+| [`Jebel_Ali_Port_growth_1990-2026.svg`](figures/Jebel_Ali_Port_growth_1990-2026.svg) | Jebel Ali Port in 1990, 2006, 2008, 2016 and 2026 |
 
 They are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); attribution: **Taza (https://taza.ae)**,
 with the imagery credits above. The chart rebuilds from `land_added.csv` with `python figures/build_chart.py`; the maps are
-drawn from the yearly sea masks that `scripts/build.py` leaves in its cache.
+drawn from the yearly sea masks that `scripts/build.py` leaves in its cache; the canal and Creek maps show open water (water in at least half of a year's clear scenes,
+before the sea-connection step), because bridges cut those channels into pieces that the sea mask leaves out.
 
 ## How it is made, in short
 

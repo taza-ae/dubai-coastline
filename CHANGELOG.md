@@ -5,6 +5,8 @@
 - `figures/`: three SVG maps (the coast in 1984 and 2026, Palm Jumeirah 2001–2026, Palm Jebel Ali 2003–2026) and an SVG
   chart of land added since 1984, plain and unbranded for encyclopaedias, CC BY 4.0; `figures/build_chart.py` rebuilds the chart.
   No data changed.
+- `figures/`: five more SVG maps (The World 2003–2026, Dubai Islands 2004–2026, Dubai Water Canal 2012 and 2026,
+  Dubai Creek extension 2004–2026, Jebel Ali Port 1990–2026), same style and licence. No data changed.
 
 ## v1.0.0 — 14 December 2026
 
