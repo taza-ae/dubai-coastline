@@ -21,5 +21,8 @@
   ],
   "kaggle_keywords": ["geography", "earth and nature", "geospatial analysis", "asia", "tabular", "real estate"],
   "notebook_title": "Dubai coastline: starter notebook",
-  "credit_line": "Source: Taza (https://taza.ae), dubai-coastline"
+  "credit_line": "Source: Taza (https://taza.ae), dubai-coastline",
+  "update_frequency": "annually",
+  "sources": "Landsat Collection 2 (USGS) and Copernicus Sentinel-2 satellite pictures; every scene is listed in scenes.csv. Outlines of the zones are described in METHOD.md.",
+  "notebook_tags": ["geography", "asia", "data visualization", "pandas"]
 }

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- README: short FAQ, BibTeX, links to the editions on other platforms and to the rest of Taza's open data. No data
+  changed.
+- New cover and share picture.
 - `figures/`: three SVG maps (the coast in 1984 and 2026, Palm Jumeirah 2001–2026, Palm Jebel Ali 2003–2026) and an SVG
   chart of land added since 1984, plain and unbranded for encyclopaedias, CC BY 4.0; `figures/build_chart.py` rebuilds the chart.
   No data changed.

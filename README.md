@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.png" alt="Dubai's coastline, year by year: every year's shoreline as open vectors, and the land each island, port and canal added. By Taza." width="100%"></a>
+  <a href="https://taza.ae/"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a>
 </p>
 
 # Dubai's coastline, year by year
@@ -11,7 +11,12 @@ Jebel Ali port, the Creek extension and more.
 The story of Dubai's coast has so far existed only as pictures (NASA's World of Change, Google Earth Timelapse). Here
 it is as lines and numbers you can map, measure and chart.
 
+[Taza](https://taza.ae/) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools
+about the city.
+
 **[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
+
+**Also on:** [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-coastline) · [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-coastline) · [starter notebook](https://www.kaggle.com/code/tazaae/dubai-coastline-starter-notebook)
 
 <p align="center">
   <img src="img/tree-rings.png" alt="Every year's Dubai shoreline drawn as a thin line, coloured from blue for the oldest years to cream for the newest, like the rings of a tree." width="100%">
@@ -44,7 +49,6 @@ crescent breakwater and its revetments, the trunk's edges and the bridges to the
 [2026 check picture](checks/2026-palm-jumeirah.jpg) shows the line hugging the fronds and the crescent.
 
 The coast was flat from 1984 to 2001; nearly all the new land came between 2002 and 2010.
-
 
 ## Palm Jumeirah, year by year
 
@@ -141,6 +145,26 @@ A pixel is sea when it was water in at least half of the year's clear scenes and
 boats, waves and tides average out and lakes and pools are left out. The shoreline is the edge of that sea, traced to a
 fraction of a pixel. Full details, numbers and limits are in [`METHOD.md`](METHOD.md).
 
+## FAQ
+
+**How much land has Dubai reclaimed from the sea?**
+
+About **80 km²** net along the whole coast between 1984 and 2026, measured on Landsat pictures, and about 68 km² on
+the sharper Sentinel-2 ones, which see narrow channels better.
+
+**How big is Palm Jumeirah?**
+
+Nakheel gives **5.6 km²**. This dataset measures 7.8 km² (Sentinel-2) to 9.3 km² (Landsat), because it counts all dry
+ground seen from space, the beaches and the crescent breakwater included.
+
+**Which of Dubai's islands is the largest?**
+
+By the land added since 1984, Palm Jebel Ali: 17.5 km² on Landsat in 2026, ahead of Dubai Islands with 15.4 km².
+
+**Can I use the shorelines in my own map?**
+
+Yes. They are GeoJSON under CC BY 4.0; credit Taza and the imagery as [below](#how-to-credit).
+
 ## How to credit
 
 > Source: Taza (https://taza.ae), dubai-coastline
@@ -154,6 +178,19 @@ and, as the imagery terms ask:
 same line is in [`CITATION.cff`](CITATION.cff) (GitHub's **Cite this repository** button) and in [`NOTICE`](NOTICE).
 
 Journalists: the pictures in [`img/`](img/) may be used as they are, with the credit line.
+
+As BibTeX:
+
+```bibtex
+@misc{taza_dubai_coastline,
+  author       = {{Taza}},
+  title        = {Dubai coastline: the shoreline every year from 1984 and the land each island added},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/taza-ae/dubai-coastline}},
+  note         = {Source: Taza (https://taza.ae), dubai-coastline}
+}
+```
 
 ## For AI assistants
 
@@ -169,11 +206,17 @@ models is in [`llms.txt`](llms.txt).
 
 Details in [`LICENSE.md`](LICENSE.md). USGS, ESA and the European Commission have not reviewed or endorsed this work.
 
-## Also from Taza
+## More open data from Taza
 
-- [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields): what Dubai homes earn after service charges, by area.
-- [dubai-area-names](https://github.com/taza-ae/dubai-area-names): Dubai area names in English and Arabic, with every spelling the registers use.
-- [dubai-property-codes](https://github.com/taza-ae/dubai-property-codes): the code lists of the Dubai Land Department files.
-- [dubai-open-property-data](https://github.com/taza-ae/dubai-open-property-data): a field guide to Dubai's open property registers.
+- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year by
+  year
+- [Dubai Metro and Tram](https://github.com/taza-ae/dubai-metro): lines and stations as GeoJSON, every station name
+  with its dates, monthly trips per station
+- [Dubai area names](https://github.com/taza-ae/dubai-area-names): the official spellings of each area in English and
+  Arabic, sent to one id
+- [makani](https://github.com/taza-ae/makani): Dubai Makani numbers to coordinates and back, offline, for JavaScript
+  and Python
+- [All open data and tools from Taza](https://github.com/taza-ae)
 
-Made by [Taza](https://taza.ae/), a free map of Dubai home prices and rents built on open Dubai Land Department records.
+On the map at taza.ae: [homes on Palm Jumeirah](https://taza.ae/dubai/palm-jumeirah/) ·
+[areas and buildings of Dubai](https://taza.ae/dubai/).
