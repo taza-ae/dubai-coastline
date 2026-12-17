@@ -5,6 +5,7 @@
     sync.py NAME --ref v1.0.2         build from a given tag or branch
     sync.py NAME --src DIR            build from a checked-out copy (GitHub Actions)
     sync.py NAME --upload hf,kaggle,notebook
+    sync.py NAME --upload texts       only the cards and the Kaggle metadata, no new data version
     sync.py NAME --check              compare what is live with the build
 
 NAME is a folder in ../editions holding edition.json, columns.json, card.md and notebook.py.
@@ -119,7 +120,33 @@ def render(text, target, src, ctx):
     left = re.findall(r"\{\{[A-Z_]+(?::[^}]*)?\}\}", text)
     if left:
         sys.exit(f"unfilled placeholders: {sorted(set(left))}")
-    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    if target == "kaggle":  # Kaggle reads `<year>.geojson` as a tag and drops the rest of the text
+        text = re.sub(r"`[^`\n]+`", lambda m: re.sub(r"<([\w-]+)>", r"{\1}", m.group(0)), text)
+    return link_urls(re.sub(r"\n{3,}", "\n\n", text).strip() + "\n")
+
+
+SKIP_OR_URL = re.compile(
+    r"(?P<skip>^(?P<f>```+|~~~+).*?^(?P=f)[ \t]*$"      # code block
+    r"|`[^`\n]+`"                                      # code in a line
+    r"|\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)"             # picture with a link
+    r"|!?\[[^\]]*\]\([^)]*\)"                         # link or picture
+    r"|^\[[^\]]+\]:.*?$"                              # link reference
+    r"|<[^>\n]+>)"                                    # <https://...> and HTML tags
+    r"|(?P<url>https?://[^\s<>\"'`|*\]]+)", re.S | re.M)
+
+
+def link_urls(text):
+    """Bare addresses as markdown links with the same words: Kaggle takes the bracket, comma or colon
+    after a bare address into the link ("(https://taza.ae)" went to https://taza.ae)/)."""
+    def one(m):
+        if m.group("skip"):
+            return m.group(0)
+        url = m.group("url")
+        while url[-1] in ".,;:!?\u060c\u061b" or (url[-1] == ")" and url.count(")") > url.count("(")):
+            url = url[:-1]
+        to = url + "/" if re.fullmatch(r"https?://[^/]+", url) else url
+        return f"[{url}]({to})" + m.group("url")[len(url):]
+    return SKIP_OR_URL.sub(one, text)
 
 
 def fmt(v):
@@ -230,7 +257,7 @@ def py_to_ipynb(path):
         body = "\n".join(buf).strip("\n")
         if kind == "md":
             body = "\n".join(l[2:] if l.startswith("# ") else l.lstrip("#") for l in body.splitlines())
-            cells.append(new_markdown_cell(body))
+            cells.append(new_markdown_cell(link_urls(body)))
         elif kind == "code" and body:
             cells.append(new_code_cell(body))
 
@@ -257,6 +284,8 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
     for key, low, high in (("title", 6, 50), ("subtitle", 20, 80), ("notebook_title", 5, 50)):  # Kaggle's limits
         if key in ed and not low <= len(ed[key]) <= high:
             sys.exit(f"{name}: {key} has {len(ed[key])} characters, Kaggle takes {low} to {high}")
+    if not ed.get("sources"):  # Kaggle's "Sources" under Provenance; an empty field could wipe the text there
+        sys.exit(f"{name}: edition.json has no sources")
     if src is None:
         ref = ref or latest_release(ed["github"])
         src = fetch_source(ed["github"], ref, os.path.join(BUILD, name, "src"))
@@ -483,6 +512,16 @@ def upload_kaggle(name, ed, ref, kaggle_user):
     log(f"kaggle: https://www.kaggle.com/datasets/{ref_id}")
 
 
+def upload_texts(name, hf_user, kaggle_user):
+    """Only the card and the Kaggle metadata: no files, no new data version."""
+    api, _ = hf_api()
+    api.upload_file(path_or_fileobj=os.path.join(BUILD, name, "hf", "README.md"), path_in_repo="README.md",
+                    repo_id=f"{hf_user}/{name}", repo_type="dataset", commit_message="Update the dataset card")
+    log(f"hf card: https://huggingface.co/datasets/{hf_user}/{name}")
+    kaggle_metadata_update(kaggle_api(), f"{kaggle_user}/{name}", os.path.join(BUILD, name, "kaggle", "dataset-metadata.json"))
+    log(f"kaggle texts: https://www.kaggle.com/datasets/{kaggle_user}/{name}")
+
+
 def upload_notebook(name, kaggle_user):
     if not os.path.isdir(os.path.join(BUILD, name, "notebook")):
         log("kaggle notebook: this edition has none")
@@ -556,6 +595,8 @@ def main():
         upload_hf(a.name, ed, ref, hf_user)
     if "kaggle" in targets:
         upload_kaggle(a.name, ed, ref, kaggle_user)
+    if "texts" in targets:
+        upload_texts(a.name, hf_user, kaggle_user)
     if "notebook" in targets:
         upload_notebook(a.name, kaggle_user)
     if a.check:
