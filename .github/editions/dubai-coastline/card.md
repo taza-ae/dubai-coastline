@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/dubai-coastline"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # Dubai's coastline, year by year
@@ -11,6 +13,7 @@ City, Jebel Ali port, and the Creek extension with the Dubai Water Canal. The st
 numbers you can map, measure and chart.
 
 **[Map of Dubai home prices and rents](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts that rebuild everything from the archives) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/dubai-coastline)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/dubai-coastline)<!--/kaggle-->
 
 <!--hf-->
@@ -151,7 +154,8 @@ Apps, websites, newsrooms and AI products that use these shorelines, figures or 
 https://taza.ae. It is a request, not a condition: the licence above is the only term.
 
 To cite: Taza, "Dubai coastline: the shoreline every year from 1984 and the land each island added",
-{{GITHUB_URL}}. (`CITATION.cff` has the same.)
+{{GITHUB_URL}},
+doi:{{DOI}}. (`CITATION.cff` has the same.)
 
 As BibTeX:
 
@@ -162,6 +166,7 @@ As BibTeX:
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/dubai-coastline}},
+  doi          = {{{DOI}}},
   note         = {Source: Taza (https://taza.ae), dubai-coastline}
 }
 ```

@@ -5,7 +5,9 @@
     sync.py NAME --ref v1.0.2         build from a given tag or branch
     sync.py NAME --src DIR            build from a checked-out copy (GitHub Actions)
     sync.py NAME --upload hf,kaggle,notebook
-    sync.py NAME --upload texts       only the cards and the Kaggle metadata, no new data version
+    sync.py NAME --upload texts       only the cards and the Kaggle metadata, no new data version: the texts come
+                                      from ../editions as it is now, the release name and row counts from the
+                                      latest GitHub release (--src and --ref are not used)
     sync.py NAME --check              compare what is live with the build
 
 NAME is a folder in ../editions holding edition.json, columns.json, card.md and notebook.py.
@@ -216,17 +218,21 @@ def kaggle_name(base):
     return base[:-3] if base.endswith(".csv.gz") else base
 
 
+FREQUENCIES = ["never", "annually", "quarterly", "monthly", "weekly", "daily", "hourly"]
+
+
 def resources(name, folder):
-    """Every file of the Kaggle folder with its description; tables with every column in file order."""
+    """Every file of the Kaggle folder with its description; tables with every column in file order,
+    where columns.json tells about the columns of that table."""
     path = os.path.join(EDITIONS, name, "columns.json")
     if not os.path.exists(path):
-        return []
+        sys.exit(f"{name}: no columns.json, so no file descriptions")
     told, out = json.load(open(path, encoding="utf-8")), []
     for base in sorted(os.listdir(folder)):
-        if base not in told:
+        if not told.get(base, {}).get("description"):
             sys.exit(f"{name}: columns.json has no description of {base}")
         item = {"path": kaggle_name(base), "description": told[base]["description"]}
-        if base.endswith((".csv", ".csv.gz")):
+        if base.endswith((".csv", ".csv.gz")) and told[base].get("columns"):
             opener = gzip.open if base.endswith(".gz") else open
             with opener(os.path.join(folder, base), "rt", encoding="utf-8-sig", newline="") as f:
                 head, *rows = list(csv.reader(f))
@@ -300,6 +306,10 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         "CREDIT": ed["credit_line"],
         "DOI": ed.get("doi") or "",
     }
+    if "{{DOI}}" in card and not ed.get("doi"):
+        sys.exit(f"{name}: card.md names a DOI, edition.json has none")
+    if ed.get("update_frequency") and ed["update_frequency"] not in FREQUENCIES:
+        sys.exit(f"{name}: update_frequency {ed['update_frequency']!r} is not one of {FREQUENCIES}")
 
     files = []
     for pat in ed["files"]:
@@ -359,7 +369,7 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         "description": desc,
         "isPrivate": False,
         "resources": resources(name, kg),
-        "expectedUpdateFrequency": ed.get("update_frequency", "not specified"),
+        "expectedUpdateFrequency": ed.get("update_frequency", ""),  # empty: what is set on Kaggle stays
         "userSpecifiedSources": ed.get("sources", ""),
     }
     json.dump(meta, open(os.path.join(kg, "dataset-metadata.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -441,15 +451,16 @@ KAGGLE_UPDATE_LICENCE = {"CC-BY-4.0": "CC BY 4.0", "CC0-1.0": "CC0: Public Domai
 def kaggle_metadata_update(api, ref_id, meta_path):
     """kaggle 1.7.x dataset_metadata_update double-decodes the file and the update call wants
     display licence names ("CC BY 4.0"), unlike create ("CC-BY-4.0"); call the SDK directly."""
-    from kagglesdk.datasets.types.dataset_api_service import ApiUpdateDatasetMetadataRequest
-    from kagglesdk.datasets.types.dataset_types import DatasetSettings, DatasetSettingsFile
+    from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetMetadataRequest, ApiUpdateDatasetMetadataRequest
+    from kagglesdk.datasets.types.dataset_types import DatasetInfo, DatasetSettings, DatasetSettingsFile
     from kagglesdk.kaggle_object import FieldMetadata, PredefinedSerializer
 
     # two fields that the API takes and this version of the SDK does not list yet
     for wire, attr in (("expectedUpdateFrequency", "expected_update_frequency"), ("userSpecifiedSources", "user_specified_sources")):
-        if not hasattr(DatasetSettings, attr):
-            setattr(DatasetSettings, attr, None)
-            DatasetSettings._fields.append(FieldMetadata(wire, attr, attr, str, None, PredefinedSerializer(), optional=True))
+        for cls in (DatasetSettings, DatasetInfo):
+            if not hasattr(cls, attr):
+                setattr(cls, attr, None)
+                cls._fields.append(FieldMetadata(wire, attr, attr, str, None, PredefinedSerializer(), optional=True))
 
     meta = json.load(open(meta_path, encoding="utf-8"))
     st = DatasetSettings()
@@ -465,6 +476,12 @@ def kaggle_metadata_update(api, ref_id, meta_path):
     req.owner_slug, req.dataset_slug = ref_id.split("/")
     req.settings = st
     with api.build_kaggle_client() as k:
+        if not (st.expected_update_frequency and st.user_specified_sources):  # never an empty value over a set one
+            ask = ApiGetDatasetMetadataRequest()
+            ask.owner_slug, ask.dataset_slug = req.owner_slug, req.dataset_slug
+            live = k.datasets.dataset_api_client.get_dataset_metadata(ask).info
+            st.expected_update_frequency = st.expected_update_frequency or live.expected_update_frequency
+            st.user_specified_sources = st.user_specified_sources or live.user_specified_sources
         errors = k.datasets.dataset_api_client.update_dataset_metadata(req).errors
     if errors:
         sys.exit(f"kaggle metadata update refused: {errors}")
@@ -590,6 +607,9 @@ def main():
     if "hf" in targets or a.check:
         if os.environ.get("HF_TOKEN") and not a.hf_user:
             hf_user = hf_api()[1]
+    if targets == ["texts"] and (a.src or a.ref):
+        log("texts: --src and --ref are not used, the latest release gives the release name and the row counts")
+        a.src = a.ref = None
     ed, ref = build(a.name, a.ref, a.src, hf_user, kaggle_user)
     if "hf" in targets:
         upload_hf(a.name, ed, ref, hf_user)
