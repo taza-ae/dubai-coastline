@@ -16,6 +16,7 @@ version: "1.0.1"
 date-released: "2026-12-17"
 url: "https://taza.ae/"
 repository-code: "https://github.com/taza-ae/dubai-coastline"
+doi: "10.5281/zenodo.25318874"
 license: CC-BY-4.0
 keywords:
   - Dubai

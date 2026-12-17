@@ -4,6 +4,8 @@
 
 # Dubai's coastline, year by year
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318874.svg)](https://doi.org/10.5281/zenodo.25318874)
+
 Dubai's shoreline for every year from 1984 to 2026 as GeoJSON, traced from Landsat and Sentinel-2 satellite pictures,
 and a table of how much land each island, port and canal added: the Palms, The World, Dubai Islands, Bluewaters,
 Jebel Ali port, the Creek extension and more.
@@ -16,7 +18,7 @@ about the city.
 
 **[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
 
-**Also on:** [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-coastline) · [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-coastline) · [starter notebook](https://www.kaggle.com/code/tazaae/dubai-coastline-starter-notebook)
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25318874) · [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-coastline) · [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-coastline) · [starter notebook](https://www.kaggle.com/code/tazaae/dubai-coastline-starter-notebook)
 
 <p align="center">
   <img src="img/tree-rings.png" alt="Every year's Dubai shoreline drawn as a thin line, coloured from blue for the oldest years to cream for the newest, like the rings of a tree." width="100%">
@@ -188,6 +190,7 @@ As BibTeX:
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/dubai-coastline}},
+  doi          = {10.5281/zenodo.25318874},
   note         = {Source: Taza (https://taza.ae), dubai-coastline}
 }
 ```

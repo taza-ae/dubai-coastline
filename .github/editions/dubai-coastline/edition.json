@@ -1,7 +1,7 @@
 {
   "name": "dubai-coastline",
   "github": "taza-ae/dubai-coastline",
-  "doi": "",
+  "doi": "10.5281/zenodo.25318874",
   "title": "Dubai Coastline Every Year Since 1984",
   "subtitle": "Dubai's shoreline per year as GeoJSON and the land each island and port added",
   "pretty_name": "Dubai coastline, year by year",
