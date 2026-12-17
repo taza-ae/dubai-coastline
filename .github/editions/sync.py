@@ -122,6 +122,11 @@ def render(text, target, src, ctx):
     left = re.findall(r"\{\{[A-Z_]+(?::[^}]*)?\}\}", text)
     if left:
         sys.exit(f"unfilled placeholders: {sorted(set(left))}")
+    if target == "kaggle":  # Kaggle does not read markdown inside an HTML block and drops its dir="rtl" anyway
+        # It also turns every wrapped line into a line break, so the Arabic paragraphs are joined
+        text = re.sub(r"^<div dir=\"rtl\"[^>]*>\n(.*?)^</div>\n",
+                      lambda m: re.sub(r"(?<=\S)\n(?!\n|- |\* |> |\||#|\d+\. |$)", " ", m[1]).rstrip("\n") + "\n",
+                      text, flags=re.S | re.M)
     if target == "kaggle":  # Kaggle reads `<year>.geojson` as a tag and drops the rest of the text
         text = re.sub(r"`[^`\n]+`", lambda m: re.sub(r"<([\w-]+)>", r"{\1}", m.group(0)), text)
     return link_urls(re.sub(r"\n{3,}", "\n\n", text).strip() + "\n")
