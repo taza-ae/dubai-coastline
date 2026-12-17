@@ -204,15 +204,15 @@ about the city. Questions and corrections: [open an issue on GitHub]({{GITHUB_UR
 
 ## More open data from Taza
 
-- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year by
-  year
-- [Dubai Metro and Tram](https://github.com/taza-ae/dubai-metro): lines and stations as GeoJSON, every station name
-  with its dates, monthly trips per station
-- [Dubai area names](https://github.com/taza-ae/dubai-area-names): the official spellings of each area in English and
-  Arabic, sent to one id
-- [makani](https://github.com/taza-ae/makani): Dubai Makani numbers to coordinates and back, offline, for JavaScript
-  and Python
-- [All open data and tools from Taza](https://github.com/taza-ae)
+- [Dubai's islands](https://github.com/taza-ae/dubai-islands): man-made islands and reclaimed shores: dates, area
+  and outlines measured from satellite pictures
+- [Dubai from space](https://github.com/taza-ae/dubai-from-space): green and built-up area of the city by year,
+  from satellite data
+- [Small live maps of Dubai](https://github.com/taza-ae/taza-demos): Makani finder, the coastline through time and
+  the metro as it grew
+- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
+  by year
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 On the map at taza.ae: [homes on Palm Jumeirah](https://taza.ae/dubai/palm-jumeirah/) ·
 [areas and buildings of Dubai](https://taza.ae/dubai/).

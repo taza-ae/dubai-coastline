@@ -15,6 +15,7 @@ import argparse
 import csv
 import fnmatch
 import glob
+import gzip
 import io
 import json
 import os
@@ -22,6 +23,7 @@ import re
 import shutil
 import sys
 import tarfile
+import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,6 +184,11 @@ def column_type(values):
     return "string"
 
 
+def kaggle_name(base):
+    """Kaggle unpacks a gzip CSV on upload and keeps it under the name without .gz."""
+    return base[:-3] if base.endswith(".csv.gz") else base
+
+
 def resources(name, folder):
     """Every file of the Kaggle folder with its description; tables with every column in file order."""
     path = os.path.join(EDITIONS, name, "columns.json")
@@ -191,9 +198,10 @@ def resources(name, folder):
     for base in sorted(os.listdir(folder)):
         if base not in told:
             sys.exit(f"{name}: columns.json has no description of {base}")
-        item = {"path": base, "description": told[base]["description"]}
-        if base.endswith(".csv"):
-            with open(os.path.join(folder, base), encoding="utf-8-sig", newline="") as f:
+        item = {"path": kaggle_name(base), "description": told[base]["description"]}
+        if base.endswith((".csv", ".csv.gz")):
+            opener = gzip.open if base.endswith(".gz") else open
+            with opener(os.path.join(folder, base), "rt", encoding="utf-8-sig", newline="") as f:
                 head, *rows = list(csv.reader(f))
             lost = [c for c in head if c not in told[base]["columns"]]
             if lost:
@@ -246,6 +254,9 @@ def py_to_ipynb(path):
 def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
     ed = json.load(open(os.path.join(EDITIONS, name, "edition.json"), encoding="utf-8"))
     card = open(os.path.join(EDITIONS, name, "card.md"), encoding="utf-8").read()
+    for key, low, high in (("title", 6, 50), ("subtitle", 20, 80), ("notebook_title", 5, 50)):  # Kaggle's limits
+        if key in ed and not low <= len(ed[key]) <= high:
+            sys.exit(f"{name}: {key} has {len(ed[key])} characters, Kaggle takes {low} to {high}")
     if src is None:
         ref = ref or latest_release(ed["github"])
         src = fetch_source(ed["github"], ref, os.path.join(BUILD, name, "src"))
@@ -302,6 +313,11 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         if base in seen:
             sys.exit(f"two files named {base}: {seen[base]} and {rel}")
         seen[base] = rel
+        if base.endswith(".csv.gz"):
+            # Kaggle unpacks gzip CSVs on upload; send them unpacked so names and descriptions agree
+            with gzip.open(os.path.join(src, rel), "rb") as fi, open(os.path.join(kg, base[:-3]), "wb") as fo:
+                shutil.copyfileobj(fi, fo)
+            continue
         shutil.copy2(os.path.join(src, rel), os.path.join(kg, base))
     open(os.path.join(kg, "NOTICE"), "w", encoding="utf-8").write(notice(ed, ref, src))
     desc = render(card, "kaggle", src, ctx)
@@ -425,6 +441,20 @@ def kaggle_metadata_update(api, ref_id, meta_path):
         sys.exit(f"kaggle metadata update refused: {errors}")
 
 
+def kaggle_wait_ready(api, ref_id, first=45, limit=600):
+    """Kaggle drops file descriptions sent while a new version is still being processed."""
+    time.sleep(first)
+    end = time.time() + limit
+    while time.time() < end:
+        try:
+            if "ready" in str(api.dataset_status(ref_id)).lower():
+                return
+        except Exception:
+            pass  # a new dataset is not visible at once
+        time.sleep(15)
+    sys.exit(f"kaggle: {ref_id} not ready after {limit} s, descriptions not sent")
+
+
 def upload_kaggle(name, ed, ref, kaggle_user):
     api = kaggle_api()
     folder = os.path.join(BUILD, name, "kaggle")
@@ -436,7 +466,6 @@ def upload_kaggle(name, ed, ref, kaggle_user):
         exists = False
     if exists:
         api.dataset_create_version(folder, version_notes=f"Sync from GitHub release {ref}", dir_mode="skip")
-        kaggle_metadata_update(api, ref_id, os.path.join(folder, "dataset-metadata.json"))
     else:
         try:
             api.dataset_create_new(folder, public=True, dir_mode="skip")
@@ -449,10 +478,15 @@ def upload_kaggle(name, ed, ref, kaggle_user):
             json.dump(meta, open(meta_p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             log("kaggle: licence name refused, used fallback", ed["licence"]["kaggle_fallback"])
             api.dataset_create_new(folder, public=True, dir_mode="skip")
+    kaggle_wait_ready(api, ref_id)
+    kaggle_metadata_update(api, ref_id, os.path.join(folder, "dataset-metadata.json"))
     log(f"kaggle: https://www.kaggle.com/datasets/{ref_id}")
 
 
 def upload_notebook(name, kaggle_user):
+    if not os.path.isdir(os.path.join(BUILD, name, "notebook")):
+        log("kaggle notebook: this edition has none")
+        return
     api = kaggle_api()
     r = api.kernels_push(os.path.join(BUILD, name, "notebook"))
     if getattr(r, "error", ""):
@@ -485,9 +519,9 @@ def check(name, hf_user, kaggle_user):
         ok = False
     try:
         api = kaggle_api()
-        files = api.dataset_list_files(f"{kaggle_user}/{name}").files
+        files = api.dataset_list_files(f"{kaggle_user}/{name}", page_size=200).files
         names = sorted(f.name for f in files)
-        want_k = sorted(f for f in os.listdir(os.path.join(BUILD, name, "kaggle")) if f != "dataset-metadata.json")
+        want_k = sorted(kaggle_name(f) for f in os.listdir(os.path.join(BUILD, name, "kaggle")) if f != "dataset-metadata.json")
         missing = set(want_k) - set(names)
         log(f"kaggle: {len(names)} files" + (f", missing {sorted(missing)}" if missing else ""))
         ok &= not missing
