@@ -11,7 +11,9 @@ done by [`scripts/build.py`](scripts/build.py); running it again from the same s
 | 2017–2026 | Sentinel-2A, 2B, 2C | 10 m (SWIR band 20 m) | Copernicus Sentinel-2 Level-2A |
 
 Both archives are read as Cloud-Optimised GeoTIFFs from the free STAC catalogue of Microsoft's Planetary Computer
-(`landsat-c2-l2`, `sentinel-2-l2a`); only the window over Dubai is downloaded.
+(`landsat-c2-l2`, `sentinel-2-l2a`); only the window over Dubai is downloaded. Landsat is processed for 2017–2026 as
+well (Landsat 7, 8 and 9): it gives the Landsat rows of `land_added.csv`, while the shoreline files of those years come
+from Sentinel-2.
 
 **1985 is missing.** The archive holds only two Landsat scenes of Dubai from 1985, both 85–98% cloud. No year is
 filled in or interpolated.
@@ -103,9 +105,9 @@ into water. Each year is measured on its own grid (1984 on its 30 m grid), and t
   dry pixel seen from space, including beaches, the rock of the 11 km crescent breakwater and its revetments, and the
   bridges. Mixed edge pixels add more at 30 m than at 10 m.
 - **Landsat against Sentinel-2.** For 2017–2026 both sensors were processed and both are in `land_added.csv`.
-  Sentinel-2 reads 10–13 km² less land over the whole coast each year. The difference is spread along the coast; the
-  largest single part is The World (about 2.4 km²), where 10 m pixels see the channels between the islands that 30 m
-  pixels fill in. Within one sensor the year-to-year changes agree.
+  Sentinel-2 reads 6–16 km² less land over the whole coast, 12 km² less in 2026. The difference is spread along the
+  coast; the largest single part is The World (about 2.4 km²), where 10 m pixels see the channels between the islands
+  that 30 m pixels fill in. Within one sensor the year-to-year changes agree.
 
 ## 7. Limits
 
@@ -118,9 +120,9 @@ into water. Each year is measured on its own grid (1984 on its 30 m grid), and t
 - Sand moved inside the zone (a beach cut back here, a spit grown there) nets out in `land_added_km2`.
 - **1984** combines only 6 clear Landsat 5 scenes, and its true-colour check picture has gaps at the Port Rashid
   breakwaters. **1985** has no clear scene at all and is left out.
-- **The Creek extension and canal zone** is noisy (about ±0.3 km² from year to year). Narrow water between bright
-  banks gives mixed pixels in the 20 m short-wave infrared band, and the Ras Al Khor tidal flats are wet in some
-  scenes and dry in others. Read its trend, not single years.
+- **The Creek extension and canal zone** is noisy (since 2016 it swings by 0.5 to 1 km² from one year to the next in
+  several years). Narrow water between bright banks gives mixed pixels in the 20 m short-wave infrared band, and the
+  Ras Al Khor tidal flats are wet in some scenes and dry in others. Read its trend, not single years.
 - Three Sentinel-2 scenes in `scenes.csv` could not be read from the archive when the data was built and were left
   out of their years (they are marked `skipped` in the `note` column): one each in 2017, 2019 and 2020. Each year
   still combines more than 25 scenes.
