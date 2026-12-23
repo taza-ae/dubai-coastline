@@ -26,8 +26,6 @@ larger than developers' land figures (Nakheel gives Palm Jumeirah as 560 ha).
 
 ## About Taza
 
-## About Taza
-
 Taza (https://taza.ae) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
 More open data and tools: https://github.com/taza-ae
 - Dubai growth: https://github.com/taza-ae/dubai-growth
