@@ -1,0 +1,42 @@
+# Checks the links in the Markdown files, llms.txt and CITATION.cff with .github/check_links.py.
+# On a push or pull request that touches those files: links to files and headings inside the repository.
+# The run fails if one is broken.
+# Once a month: every web address as well. Addresses that are gone become one issue for a person to read.
+# Sites that refuse scripts or do not answer from abroad are skipped and never reported. Nothing is changed automatically.
+name: links
+on:
+  push:
+    branches: [main]
+    paths: ["**.md", "llms.txt", "CITATION.cff", ".github/check_links.py", ".github/links-ignore.txt", ".github/workflows/links.yml"]
+  pull_request:
+    paths: ["**.md", "llms.txt", "CITATION.cff", ".github/check_links.py", ".github/links-ignore.txt", ".github/workflows/links.yml"]
+  schedule:
+    - cron: "32 5 5 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Links inside the repository
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: python3 .github/check_links.py
+      - name: Links inside the repository and on the web
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 .github/check_links.py --web --report report.md
+      - name: Open or update the issue
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Monthly link check: links that no longer answer"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi
