@@ -16,10 +16,11 @@
 
 First release.
 
-- `coastline/<year>.geojson` for 1984 and 1986–2026 (1985 has no clear scene): Landsat 4, 5, 7, 8 and 9 to 2016,
+- `coastline/<year>.geojson` for 1984 and 1986–2026 (1985 has no clear scene): Landsat 4, 5, 7 and 8 to 2016,
   Sentinel-2 from 2017.
-- `land_added.csv`: land added per zone and year against 1984, Landsat for every year and Sentinel-2 from 2017.
-- `zones.geojson`: ten named zones and the whole coast.
+- `land_added.csv`: land added per zone and year against 1984, Landsat for every year (Landsat 7, 8 and 9 from 2017)
+  and Sentinel-2 from 2017.
+- `zones.geojson`: ten named zones.
 - `scenes.csv`: 1,209 scenes.
 - `checks/`: the shoreline over true-colour composites for 1984, 1990, 2000, 2010, 2017 and 2026.
 - Pictures: tree rings, Palm Jumeirah and whole-coast animations.
