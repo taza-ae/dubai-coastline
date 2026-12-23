@@ -88,6 +88,11 @@ def search_landsat(cat, year):
     return out
 
 
+def platform_name(p):
+    """One spelling per satellite: the catalogue gives both "Sentinel-2C" and "sentinel-2c"."""
+    return "Sentinel-" + p[9:].upper() if p.lower().startswith("sentinel-") else p
+
+
 def search_s2(cat, year):
     items = list(cat.search(collections=["sentinel-2-l2a"], bbox=list(AOI),
                             datetime=f"{year}-01-01/{year}-12-31",
@@ -108,7 +113,7 @@ def search_s2(cat, year):
             if len(picked) >= S2_PER_TILE:
                 break
         for i in picked:
-            out.append(dict(year=year, source="sentinel2", scene_id=i.id, platform=i.properties["platform"],
+            out.append(dict(year=year, source="sentinel2", scene_id=i.id, platform=platform_name(i.properties["platform"]),
                             date=i.properties["datetime"][:10], cloud_cover=round(i.properties["eo:cloud_cover"], 2)))
     return out
 
