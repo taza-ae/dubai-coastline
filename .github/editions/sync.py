@@ -98,7 +98,7 @@ def read_csv(src, rel):
         return list(csv.DictReader(f))
 
 
-def render(text, target, src, ctx):
+def render(text, target, src, ctx, campaign=None):
     other = "kaggle" if target == "hf" else "hf"
     text = re.sub(rf"^<!--{other}-->\n.*?^<!--/{other}-->\n", "", text, flags=re.S | re.M)
     text = re.sub(rf"<!--{other}-->.*?<!--/{other}-->", "", text, flags=re.S)
@@ -129,7 +129,49 @@ def render(text, target, src, ctx):
                       text, flags=re.S | re.M)
     if target == "kaggle":  # Kaggle reads `<year>.geojson` as a tag and drops the rest of the text
         text = re.sub(r"`[^`\n]+`", lambda m: re.sub(r"<([\w-]+)>", r"{\1}", m.group(0)), text)
-    return link_urls(re.sub(r"\n{3,}", "\n\n", text).strip() + "\n")
+    out = link_urls(re.sub(r"\n{3,}", "\n\n", text).strip() + "\n")
+    if campaign:
+        source = "huggingface" if target == "hf" else "kaggle"
+        out = add_utm(out, source, campaign, "card")
+    return out
+
+
+UTM_SKIP_LINE = re.compile(r"(?i)^\s*>|source:|to cite|howpublished|please link to|link to\b|credit\b|bibtex|©|creativecommons")
+
+
+def append_utm(url, source, campaign, content):
+    if "utm_" in url or not re.match(r"^https://taza\.ae(?:/|$|#)", url):
+        return url
+    base, hash_part = (url.split("#", 1) + [""])[:2]
+    if base == "https://taza.ae":
+        base = "https://taza.ae/"
+    sep = "&" if "?" in base else "?"
+    tagged = f"{base}{sep}utm_source={source}&utm_medium=referral&utm_campaign={campaign}&utm_content={content}"
+    return f"{tagged}#{hash_part}" if hash_part else tagged
+
+
+def add_utm(text, source, campaign, content):
+    lines, out, in_fence = text.splitlines(keepends=True), [], False
+    for line in lines:
+        if re.match(r"^\s*(```|~~~)", line):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence or UTM_SKIP_LINE.search(line):
+            out.append(line)
+            continue
+        line = re.sub(
+            r'(<a\s+href=")(https://taza\.ae[^"]*)(")',
+            lambda m: m.group(1) + append_utm(m.group(2), source, campaign, content + "-cover") + m.group(3),
+            line,
+        )
+        line = re.sub(
+            r'(\[([^\]]+)\]\()(https://taza\.ae[^)\s]*)(\))',
+            lambda m: m.group(0) if m.group(2).strip().lower().startswith("http") else m.group(1) + append_utm(m.group(3), source, campaign, content) + m.group(4),
+            line,
+        )
+        out.append(line)
+    return "".join(out)
 
 
 SKIP_OR_URL = re.compile(
@@ -342,7 +384,7 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
         Image.open(found[0]).convert("RGB").save(cover, "PNG", optimize=True)
     os.makedirs(os.path.join(hf, "img"), exist_ok=True)
     shutil.copy2(cover, os.path.join(hf, "img", "cover.png"))
-    open(os.path.join(hf, "README.md"), "w", encoding="utf-8").write(hf_header(ed, src) + render(card, "hf", src, ctx))
+    open(os.path.join(hf, "README.md"), "w", encoding="utf-8").write(hf_header(ed, src) + render(card, "hf", src, ctx, name))
     open(os.path.join(hf, "NOTICE"), "w", encoding="utf-8").write(notice(ed, ref, src))
 
     # Kaggle dataset: flat folder
@@ -364,7 +406,7 @@ def build(name, ref=None, src=None, hf_user="taza-ae", kaggle_user="tazaae"):
             continue
         shutil.copy2(os.path.join(src, rel), os.path.join(kg, base))
     open(os.path.join(kg, "NOTICE"), "w", encoding="utf-8").write(notice(ed, ref, src))
-    desc = render(card, "kaggle", src, ctx)
+    desc = render(card, "kaggle", src, ctx, name)
     meta = {
         "title": ed["title"],
         "subtitle": ed["subtitle"],

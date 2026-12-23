@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme-cover"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a>
 </p>
 
 # Dubai's coastline, year by year
@@ -13,7 +13,7 @@ Jebel Ali port, the Creek extension and more.
 The story of Dubai's coast has so far existed only as pictures (NASA's World of Change, Google Earth Timelapse). Here
 it is as lines and numbers you can map, measure and chart.
 
-[Taza](https://taza.ae/) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools
+[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools
 about the city.
 
 **[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
@@ -72,7 +72,7 @@ The coast was flat from 1984 to 2001; nearly all the new land came between 2002 
 </table>
 
 Many of the newest lines trace the islands where new homes are going up. To see what homes there sell and rent for,
-open the [map of Dubai homes](https://taza.ae/).
+open the [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme).
 
 ## Quick start
 
@@ -219,7 +219,7 @@ Details in [`LICENSE.md`](LICENSE.md). USGS, ESA and the European Commission hav
   the metro as it grew
 - [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
   by year
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-On the map at taza.ae: [homes on Palm Jumeirah](https://taza.ae/dubai/palm-jumeirah/) ·
-[areas and buildings of Dubai](https://taza.ae/dubai/).
+On the map at taza.ae: [homes on Palm Jumeirah](https://taza.ae/dubai/palm-jumeirah/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme) ·
+[areas and buildings of Dubai](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme).
