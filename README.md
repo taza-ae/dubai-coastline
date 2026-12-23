@@ -50,7 +50,7 @@ measures 7.8 km² (Sentinel-2) because it counts all dry ground seen from space:
 crescent breakwater and its revetments, the trunk's edges and the bridges to the mainland. The
 [2026 check picture](checks/2026-palm-jumeirah.jpg) shows the line hugging the fronds and the crescent.
 
-The coast was flat from 1984 to 2001; nearly all the new land came between 2002 and 2010.
+The coast was flat from 1984 to 2001; most of the new land (about 63 of 80 km² on Landsat) came between 2002 and 2010.
 
 ## Palm Jumeirah, year by year
 

@@ -20,9 +20,9 @@ modified Copernicus Sentinel data (2017-2026).
 ## Key figures
 
 Land added since 1984 (km², Landsat 30 m / Sentinel-2 10 m, 2026): Palm Jebel Ali 17.5 / 16.7; Dubai Islands
-15.4 / 15.2; Palm Jumeirah 9.3 / 7.8; The World 9.3 / 6.9; Jebel Ali port 5.3 / 4.3; whole coast 80 / 68. Nearly all
-of it came between 2002 and 2010. These areas count every dry pixel, beaches and breakwaters included, so they are
-larger than developers' land figures (Nakheel gives Palm Jumeirah as 560 ha).
+15.4 / 15.2; Palm Jumeirah 9.3 / 7.8; The World 9.3 / 6.9; Jebel Ali port 5.3 / 4.3; whole coast 80 / 68. Most of
+it (about 63 of the 80 km² on Landsat) came between 2002 and 2010. These areas count every dry pixel, beaches and
+breakwaters included, so they are larger than developers' land figures (Nakheel gives Palm Jumeirah as 560 ha).
 
 ## About Taza
 
