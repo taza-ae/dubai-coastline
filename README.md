@@ -211,14 +211,14 @@ Details in [`LICENSE.md`](LICENSE.md). USGS, ESA and the European Commission hav
 
 ## More open data from Taza
 
+- [The coast Dubai built](https://github.com/taza-ae/dubai-reclaimed-story): a scroll story of the shore changing
+  since 1984, with charts and a film to reuse
 - [Dubai's islands](https://github.com/taza-ae/dubai-islands): man-made islands and reclaimed shores: dates, area
   and outlines measured from satellite pictures
 - [Dubai from space](https://github.com/taza-ae/dubai-from-space): green and built-up area of the city by year,
   from satellite data
 - [Small live maps of Dubai](https://github.com/taza-ae/taza-demos): Makani finder, the coastline through time and
   the metro as it grew
-- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
-  by year
 - [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 On the map at taza.ae: [homes on Palm Jumeirah](https://taza.ae/dubai/palm-jumeirah/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme) ·
