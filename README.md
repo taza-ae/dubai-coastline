@@ -39,6 +39,7 @@ Land added since 1984, in km², from [`land_added.csv`](land_added.csv). Landsat
 | Port Rashid and Maritime City | 2006 | 3.4 | 2.8 |
 | Jumeirah Bay | 2014 | 1.7 | 1.4 |
 | Dubai Harbour | 2018 | 1.7 | 1.1 |
+| Naïa Island | 2026 | 1.1 | 0.8 |
 | Bluewaters | 2014 | 0.5 | 0.4 |
 | Creek extension and Dubai Water Canal | – | −0.6 | −0.9 |
 | **Whole coast, Abu Dhabi border to Sharjah** | 2007 | **80** | **68** |

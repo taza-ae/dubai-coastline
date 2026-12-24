@@ -6,8 +6,8 @@ abstract: >-
   Dubai's shoreline for every year from 1984 to 2026 (1985 has no clear satellite picture) as GeoJSON lines, traced
   from Landsat 4, 5, 7, 8 and 9 (USGS, 30 m) and Sentinel-2 (Copernicus, 10 m) imagery with an annual MNDWI and NDWI water
   frequency, and the land added per year in named zones: Palm Jumeirah, Palm Jebel Ali, The World, Dubai Islands,
-  Bluewaters, Dubai Harbour, Jumeirah Bay Island, Port Rashid and Dubai Maritime City, Jebel Ali port, and the Creek
-  extension with the Dubai Water Canal. Every scene used is listed; the scripts rebuild everything from the archives.
+  Bluewaters, Dubai Harbour, Jumeirah Bay Island, Naïa Island, Port Rashid and Dubai Maritime City, Jebel Ali
+  port, and the Creek extension with the Dubai Water Canal. Every scene used is listed; the scripts rebuild everything from the archives.
 authors:
   - name: "Taza"
     website: "https://taza.ae/"

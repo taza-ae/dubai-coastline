@@ -343,6 +343,56 @@
   {
    "type": "Feature",
    "properties": {
+    "zone": "naia-island",
+    "name": "Na\u00efa Island"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       55.19,
+       25.17
+      ],
+      [
+       55.19,
+       25.188
+      ],
+      [
+       55.2165,
+       25.188
+      ],
+      [
+       55.2165,
+       25.181
+      ],
+      [
+       55.2145,
+       25.1762
+      ],
+      [
+       55.2115,
+       25.1762
+      ],
+      [
+       55.2105,
+       25.1735
+      ],
+      [
+       55.2085,
+       25.17
+      ],
+      [
+       55.19,
+       25.17
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "zone": "creek-extension-and-canal",
     "name": "Creek extension and Dubai Water Canal"
    },

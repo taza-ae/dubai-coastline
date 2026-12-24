@@ -96,6 +96,10 @@ into water. Each year is measured on its own grid (1984 on its 30 m grid), and t
 
 `zone = all` is the whole study box.
 
+**Naïa Island** is joined to the Jumeirah beach by a narrow neck. The edge of its zone runs across that neck, so the
+beach stays outside and the zone is open sea up to 2025. In 2026 it holds 1.07 km² of land on Landsat and 0.80 km² on
+Sentinel-2.
+
 ## 6. Checks
 
 - **By eye.** For 1984, 1990, 2000, 2010, 2017 and 2026, the shoreline is drawn over the year's median true-colour

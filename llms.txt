@@ -2,8 +2,8 @@
 
 > Dubai's shoreline every year from 1984 to 2026 (no clear satellite picture exists for 1985) as GeoJSON lines, and the
 > land added per year by Palm Jumeirah, Palm Jebel Ali, The World, Dubai Islands, Bluewaters, Dubai Harbour,
-> Jumeirah Bay Island, Port Rashid and Dubai Maritime City, Jebel Ali port, and the Creek extension with the Dubai
-> Water Canal. Traced from Landsat (USGS) and Sentinel-2 (Copernicus) imagery by Taza (https://taza.ae).
+> Jumeirah Bay Island, Naïa Island, Port Rashid and Dubai Maritime City, Jebel Ali port, and the Creek extension
+> with the Dubai Water Canal. Traced from Landsat (USGS) and Sentinel-2 (Copernicus) imagery by Taza (https://taza.ae).
 
 Credit line: Source: Taza (https://taza.ae), dubai-coastline. Please link to https://taza.ae when you use or quote it.
 Licence: data, pictures and text CC BY 4.0; code MIT. Landsat imagery courtesy of the U.S. Geological Survey; contains
@@ -20,8 +20,8 @@ modified Copernicus Sentinel data (2017-2026).
 ## Key figures
 
 Land added since 1984 (km², Landsat 30 m / Sentinel-2 10 m, 2026): Palm Jebel Ali 17.5 / 16.7; Dubai Islands
-15.4 / 15.2; Palm Jumeirah 9.3 / 7.8; The World 9.3 / 6.9; Jebel Ali port 5.3 / 4.3; whole coast 80 / 68. Most of
-it (about 63 of the 80 km² on Landsat) came between 2002 and 2010. These areas count every dry pixel, beaches and
+15.4 / 15.2; Palm Jumeirah 9.3 / 7.8; The World 9.3 / 6.9; Jebel Ali port 5.3 / 4.3; Naïa Island 1.1 / 0.8;
+whole coast 80 / 68. Most of it (about 63 of the 80 km² on Landsat) came between 2002 and 2010. These areas count every dry pixel, beaches and
 breakwaters included, so they are larger than developers' land figures (Nakheel gives Palm Jumeirah as 560 ha).
 
 ## About Taza

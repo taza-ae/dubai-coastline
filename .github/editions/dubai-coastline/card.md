@@ -8,8 +8,8 @@
 
 **Dubai's shoreline for every year since {{FIRST:land_added.csv:year}}** as GeoJSON lines, traced from Landsat and
 Sentinel-2 satellite pictures, and a table of **how much land each island, port and canal added**: Palm Jumeirah, Palm
-Jebel Ali, The World, Dubai Islands, Bluewaters, Dubai Harbour, Jumeirah Bay Island, Port Rashid and Dubai Maritime
-City, Jebel Ali port, and the Creek extension with the Dubai Water Canal. The story of Dubai's coast as lines and
+Jebel Ali, The World, Dubai Islands, Bluewaters, Dubai Harbour, Jumeirah Bay Island, Naïa Island, Port Rashid
+and Dubai Maritime City, Jebel Ali port, and the Creek extension with the Dubai Water Canal. The story of Dubai's coast as lines and
 numbers you can map, measure and chart.
 
 **[Map of Dubai home prices and rents](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (scripts that rebuild everything from the archives) ·
