@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- METHOD.md: the gap between Landsat and Sentinel-2 is 6–16 km² over the whole coast, not 10–13, and the two sensors
+  agree on the direction of 4 of the 9 yearly steps. No change in the data.
+
 ## v1.0.1 — 17 December 2026
 
 - First release archived on Zenodo, with a DOI. No change in the data.

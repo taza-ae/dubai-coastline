@@ -107,7 +107,8 @@ into water. Each year is measured on its own grid (1984 on its 30 m grid), and t
 - **Landsat against Sentinel-2.** For 2017–2026 both sensors were processed and both are in `land_added.csv`.
   Sentinel-2 reads 6–16 km² less land over the whole coast, 12 km² less in 2026. The difference is spread along the
   coast; the largest single part is The World (about 2.4 km²), where 10 m pixels see the channels between the islands
-  that 30 m pixels fill in. Within one sensor the year-to-year changes agree.
+  that 30 m pixels fill in. The change from one year to the next is a weaker figure: over the whole coast the two
+  sensors move in the same direction in 4 of the 9 yearly steps. Read the trend over several years, not a single step.
 
 ## 7. Limits
 
