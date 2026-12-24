@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 — 24 December 2026
 
 - New zone `naia-island` (Naïa Island, off Jumeirah) in `zones.geojson` and `land_added.csv`: 52 new rows. The rows of
   the other zones and of the whole coast are the same as before.
 - METHOD.md: the gap between Landsat and Sentinel-2 is 6–16 km² over the whole coast, not 10–13, and the two sensors
-  agree on the direction of 4 of the 9 yearly steps. No change in the data.
+  agree on the direction of 4 of the 9 yearly steps.
+- `scenes.csv`: the satellite Sentinel-2C is spelled one way throughout.
+- `scripts/check.py` checks the tables, the shorelines and the scene list against each other on every push.
 
 ## v1.0.1 — 17 December 2026
 

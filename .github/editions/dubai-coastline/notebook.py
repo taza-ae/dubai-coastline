@@ -20,7 +20,7 @@ import pandas as pd
 from matplotlib import cm
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-coastline/v1.0.0/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-coastline/v1.1.0/"
 CREDIT = "Source: Taza (https://taza.ae), dubai-coastline. Landsat: USGS. Contains modified Copernicus Sentinel data."
 
 
