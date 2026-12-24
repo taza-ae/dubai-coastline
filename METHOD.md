@@ -131,6 +131,10 @@ Sentinel-2.
 - Three Sentinel-2 scenes in `scenes.csv` could not be read from the archive when the data was built and were left
   out of their years (they are marked `skipped` in the `note` column): one each in 2017, 2019 and 2020. Each year
   still combines more than 25 scenes.
+- **Do not compare the length of the line between years.** The 2026 line is 914 km long and the 2025 line 824 km, 11%
+  more. About 10 km of it is Naïa Island and about 12 km the building of Palm Jebel Ali; most of the rest is a more
+  jagged edge of the same shore. The World's islands gained 13 km of line with almost the same land, 6.90 km² against
+  6.86. A line drawn from 10 m pixels grows with every pier, barge and wet pixel it follows; the land area does not.
 - This is not a survey. For legal or engineering uses, ask the land and municipal authorities for their surveyed lines.
 
 ## Rebuild

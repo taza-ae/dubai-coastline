@@ -5,13 +5,16 @@
   that year minus the land of 1984;
 - zones.geojson names the same zones as the table;
 - coastline/: one shoreline a year, each a valid line inside the study area, with the year and the number of
-  scenes that scenes.csv lists for it (scenes marked as skipped are not counted).
+  scenes that scenes.csv lists for it (scenes marked as skipped are not counted);
+- METHOD.md: the lengths of the line and the areas it quotes for 2025 and 2026 are the ones in the files.
 """
 import collections
 import csv
 import glob
 import json
+import math
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +64,18 @@ files = sorted(glob.glob(os.path.join(ROOT, "coastline", "*.geojson")))
 landsat_years = sorted(series[("all", "Landsat")])
 if [int(os.path.basename(p)[:4]) for p in files] != landsat_years:
     errors.append("coastline/ does not hold one file for each year of land_added.csv")
+length = {}
+
+
+def metres(a, b):
+    """Distance between two near points on the WGS 84 ellipsoid."""
+    e2, lat = 0.00669437999, math.radians((a[1] + b[1]) / 2)
+    w = 1 - e2 * math.sin(lat) ** 2
+    north = math.radians(b[1] - a[1]) * 6378137 * (1 - e2) / w ** 1.5
+    east = math.radians(b[0] - a[0]) * 6378137 * math.cos(lat) / w ** 0.5
+    return math.hypot(north, east)
+
+
 for path in files:
     name = os.path.basename(path)
     with open(path, encoding="utf-8") as f:
@@ -72,6 +87,7 @@ for path in files:
     if str(props["year"]) != name[:4]:
         errors.append("%s: the year inside is %s" % (name, props["year"]))
     points = [p for line in lines for p in line]
+    length[name[:4]] = "%.0f km" % (sum(metres(a, b) for line in lines for a, b in zip(line, line[1:])) / 1000)
     if not points or any(len(line) < 2 for line in lines):
         errors.append("%s: an empty line" % name)
     elif not all(BOX[0] <= x <= BOX[2] and BOX[1] <= y <= BOX[3] for x, y in points):
@@ -79,6 +95,15 @@ for path in files:
     sensor = SENSOR.get(props["source"].split(" ")[0])
     if scenes.get((name[:4], sensor)) != props["scenes"]:
         errors.append("%s: says %s scenes, scenes.csv lists %s" % (name, props["scenes"], scenes.get((name[:4], sensor))))
+
+with open(os.path.join(ROOT, "METHOD.md"), encoding="utf-8") as f:
+    method = re.sub(r"\s+", " ", f.read())
+world = series[("the-world", "Sentinel-2")]
+quotes = ["The 2026 line is %s long and the 2025 line %s" % (length["2026"], length["2025"]),
+          "%.2f km² against %.2f" % (world[2026][0], world[2025][0])]
+for quote in quotes:
+    if quote not in method:
+        errors.append("METHOD.md does not say: " + quote)
 
 for e in errors:
     print("FAIL  " + e)
