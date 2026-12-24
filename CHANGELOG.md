@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.1 — 24 December 2026
+
+No change in the lines or the tables.
+
+- METHOD.md: why the length of the shoreline should not be compared between years (914 km in 2026 against 824 in 2025, with
+  almost the same land), and a check that the figures in the text match the files.
+- A check that every file names the same release.
+
 ## v1.1.0 — 24 December 2026
 
 - New zone `naia-island` (Naïa Island, off Jumeirah) in `zones.geojson` and `land_added.csv`: 52 new rows. The rows of
