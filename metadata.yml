@@ -1,0 +1,62 @@
+"@context":
+  - "https://w3id.org/kim/amb/context.jsonld"
+  - "@language": "en"
+type:
+  - "LearningResource"
+  - "Dataset"
+id: "https://taza.ae/open-data/dubai-coastline/"
+name: "Dubai Coastline Through Time (1984–2026): Open Remote-Sensing Dataset & Method"
+description: >-
+  Open educational dataset and reproducible remote-sensing workflow tracking 42 years
+  of coastal land reclamation in Dubai (1984, 1986–2026) from 1,209 Landsat 4–9 and
+  Sentinel-2 satellite scenes. Includes annual GeoJSON shorelines, zone-level land-gain
+  tables (~80 km² on Landsat 30m / ~68 km² on Sentinel-2 10m), and Python build scripts
+  for university geography, GIS, and Earth observation courses.
+inLanguage:
+  - "en"
+keywords:
+  - "Remote Sensing"
+  - "Earth Observation"
+  - "Coastal Geography"
+  - "Sentinel-2"
+  - "Landsat"
+  - "GeoJSON"
+  - "Urbanization"
+  - "Dubai"
+  - "Open Data"
+about:
+  - id: "https://w3id.org/kim/hochschulfaechersystematik/n066"
+    prefLabel:
+      en: "Geography"
+      de: "Geographie"
+  - id: "https://w3id.org/kim/hochschulfaechersystematik/n118"
+    prefLabel:
+      en: "Geodesy and Geoinformation"
+      de: "Vermessungswesen (Geodäsie)"
+learningResourceType:
+  - id: "https://w3id.org/kim/hcrt/data"
+    prefLabel:
+      en: "Data"
+      de: "Daten"
+  - id: "https://w3id.org/kim/hcrt/case_study"
+    prefLabel:
+      en: "Case Study"
+      de: "Fallstudie"
+creator:
+  - type: "Organization"
+    name: "Taza"
+    id: "https://taza.ae/"
+publisher:
+  - type: "Organization"
+    name: "Taza Open Data"
+    id: "https://taza.ae/open-data/"
+license:
+  id: "https://creativecommons.org/licenses/by/4.0/"
+isAccessibleForFree: true
+creativeWorkStatus: "Published"
+datePublished: "2026-12-14"
+image: "https://raw.githubusercontent.com/taza-ae/dubai-coastline/main/img/cover.png"
+sameAs:
+  - "https://github.com/taza-ae/dubai-coastline"
+  - "https://doi.org/10.5281/zenodo.25318874"
+  - "https://huggingface.co/spaces/taza-ae/dubai-coastline-through-time"
