@@ -5,7 +5,7 @@
 # [Taza](https://taza.ae/), and the land each island, port and canal added. This notebook charts the land added by
 # zone, draws every year's shoreline as rings, and compares the two satellites.
 #
-# [Taza](https://taza.ae/) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+# [Taza](https://taza.ae/): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 #
 # GitHub: [taza-ae/dubai-coastline](https://github.com/taza-ae/dubai-coastline) ·
 # Prices and rents of the homes on the new islands: [taza.ae](https://taza.ae/)
