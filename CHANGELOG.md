@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1.1 — 24 December 2026
+## v1.1.1 (24 December 2026)
 
 No change in the lines or the tables.
 
@@ -8,7 +8,7 @@ No change in the lines or the tables.
   almost the same land), and a check that the figures in the text match the files.
 - A check that every file names the same release.
 
-## v1.1.0 — 24 December 2026
+## v1.1.0 (24 December 2026)
 
 - New zone `naia-island` (Naïa Island, off Jumeirah) in `zones.geojson` and `land_added.csv`: 52 new rows. The rows of
   the other zones and of the whole coast are the same as before.
@@ -17,7 +17,7 @@ No change in the lines or the tables.
 - `scenes.csv`: the satellite Sentinel-2C is spelled one way throughout.
 - `scripts/check.py` checks the tables, the shorelines and the scene list against each other on every push.
 
-## v1.0.1 — 17 December 2026
+## v1.0.1 (17 December 2026)
 
 - First release archived on Zenodo, with a DOI. No change in the data.
 - README: short FAQ, BibTeX, links to the editions on other platforms and to the rest of Taza's open data. No data
@@ -29,7 +29,7 @@ No change in the lines or the tables.
 - `figures/`: five more SVG maps (The World 2003–2026, Dubai Islands 2004–2026, Dubai Water Canal 2012 and 2026,
   Dubai Creek extension 2004–2026, Jebel Ali Port 1990–2026), same style and licence. No data changed.
 
-## v1.0.0 — 14 December 2026
+## v1.0.0 (14 December 2026)
 
 First release.
 
