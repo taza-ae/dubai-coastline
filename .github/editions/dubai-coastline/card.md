@@ -204,8 +204,11 @@ https://taza.ae/. A short guide for language models: https://taza.ae/llms.txt.
 
 ## About Taza
 
-[Taza](https://taza.ae/) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools
-about the city. Questions and corrections: [open an issue on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
+
+Questions and corrections: [open an issue on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.
 
 ## More open data from Taza
 

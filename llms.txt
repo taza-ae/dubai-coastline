@@ -26,7 +26,7 @@ breakwaters included, so they are larger than developers' land figures (Nakheel 
 
 ## About Taza
 
-Taza (https://taza.ae) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza (https://taza.ae): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 More open data and tools: https://taza.ae/open-data/ and https://github.com/taza-ae
 - Dubai growth: https://github.com/taza-ae/dubai-growth
 - Dubai Metro and Tram: https://github.com/taza-ae/dubai-metro
