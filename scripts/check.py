@@ -38,6 +38,18 @@ for r in land:
     if r["source"] not in SENSOR:
         errors.append("land_added.csv: unknown source %r" % r["source"])
 
+# Values from the archived masks. Catch double rounding, subtraction after rounding
+# and ties in both directions without importing the raster processing libraries.
+for key, year, area, added in [
+    (("all", "Landsat"), 1986, 1234.70, -0.42),  # 1234.70 minus displayed 1235.11 would give -0.41
+    (("all", "Sentinel-2"), 2024, 1303.07, 67.96),
+    (("all", "Sentinel-2"), 2026, 1303.08, 67.97),
+    (("the-world", "Landsat"), 2015, 8.50, 8.50),  # 8.5050
+    (("jebel-ali-port", "Landsat"), 2015, 21.90, 3.20),  # 3.1950 added
+]:
+    if series[key].get(year) != (area, added):
+        errors.append("land_added.csv: %s %s %d: check area rounding" % (key + (year,)))
+
 zones = sorted({z for z, _ in series})
 for (zone, source), years in sorted(series.items()):
     first, last = min(years), max(years)

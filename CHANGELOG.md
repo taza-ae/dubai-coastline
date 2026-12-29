@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.2 (29 December 2026)
+
+- Calculate both area columns in whole square metres and round directly to 0.01 km², with ties to even.
+  In `land_added.csv`, 48 values in 45 of 624 rows change by 0.01 km². The whole-box change since 1984
+  stays the same in every year. The masks, shoreline files, zones, scene selection and column names are unchanged.
+- Rebuild the Landsat chart and add regression checks for the two 10 m totals, subtraction and exact ties.
+  The [previous table](https://github.com/taza-ae/dubai-coastline/blob/v1.1.1/land_added.csv) remains available.
+
 ## v1.1.1 (24 December 2026)
 
 No change in the lines or the tables.

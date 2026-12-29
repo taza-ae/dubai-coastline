@@ -111,10 +111,13 @@ Every `coastline/<year>.geojson` opens as it is in QGIS, geojson.io, Mapbox, Lea
 | `year` | Year of the shoreline |
 | `source` | `Landsat` (30 m) or `Sentinel-2` (10 m) |
 | `land_km2` | Land inside the zone that year |
-| `land_added_km2` | `land_km2` minus the zone's land in 1984 (Landsat). Negative where the sea or a canal took land |
+| `land_added_km2` | Change from the 1984 Landsat baseline, calculated before rounding. Negative where the sea or a canal took land |
 | `shoreline_source` | `1` on the row whose sensor drew that year's `coastline/<year>.geojson` (Landsat to 2016, Sentinel-2 from 2017) |
 
-For a chart over the whole period use the `Landsat` rows; for the sharpest recent figure use `Sentinel-2`.
+For comparisons across the full period use `Landsat`. The `Sentinel-2` series uses a 10 m grid and draws on
+Landsat at cells with fewer than three valid Sentinel-2 observations. Both area columns are rounded separately
+from whole square metres. For exact replication of earlier work, use the [v1.1.1 archive](https://doi.org/10.5281/zenodo.25601560).
+See [area measurement](METHOD.md#5-land-added) for the rounding rule and its limits.
 
 Shoreline properties: `year`, `source`, `scenes` (how many clear scenes the year combines), `resolution_m`, `method`,
 `credit`.

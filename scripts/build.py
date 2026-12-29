@@ -19,6 +19,7 @@ Outputs go to the repository root; downloads and rasters are cached in ./cache (
 """
 import argparse, csv, json, math, os, re, sys, warnings
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal, ROUND_HALF_EVEN
 
 import numpy as np
 
@@ -394,12 +395,15 @@ def zone_masks(res):
     return out
 
 
+def hundredths(km2):
+    return str(km2.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN))
+
+
 def cmd_areas(a):
     rows = []
     masks = {30: zone_masks(30), 10: zone_masks(10)}
     base = load_year(1984, "landsat")
-    base_land = {z: (~base & m).sum() * 900 / 1e6 for z, m in masks[30]}
-    total_base = (~base).sum() * 900 / 1e6
+    base_m2 = {z: int((~base & m).sum()) * 900 for z, m in masks[30]}
     for y in range(1984, 2027):
         for src in ("landsat", "sentinel2"):
             sea = load_year(y, src)
@@ -408,9 +412,11 @@ def cmd_areas(a):
             res = 30 if src == "landsat" else 10
             published = (src == "sentinel2") == (y >= S2_FIRST_YEAR)
             for z, m in masks[res]:
-                land = (~sea & m).sum() * res * res / 1e6
+                # Subtract integer square metres. Keep exact values until the public CSV is written.
+                land_m2 = int((~sea & m).sum()) * res * res
                 rows.append(dict(zone=z, year=y, source=src, published=int(published),
-                                 land_km2=round(land, 3), land_added_km2=round(land - base_land[z], 3)))
+                                 land_km2=Decimal(land_m2) / 1_000_000,
+                                 land_added_km2=Decimal(land_m2 - base_m2[z]) / 1_000_000))
     with open(os.path.join(CACHE, "areas_all.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     # Both sensors are written: Landsat for every year (one sensor family, one pixel size, the series to
@@ -421,7 +427,7 @@ def cmd_areas(a):
         w.writerow(["zone", "year", "source", "land_km2", "land_added_km2", "shoreline_source"])
         for r in pub:
             w.writerow([r["zone"], r["year"], "Landsat" if r["source"] == "landsat" else "Sentinel-2",
-                        f"{r['land_km2']:.2f}", f"{r['land_added_km2']:.2f}", r["published"]])
+                        hundredths(r["land_km2"]), hundredths(r["land_added_km2"]), r["published"]])
     print("written", len(pub), "rows")
 
 

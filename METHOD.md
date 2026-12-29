@@ -12,8 +12,9 @@ done by [`scripts/build.py`](scripts/build.py); running it again from the same s
 
 Both archives are read as Cloud-Optimised GeoTIFFs from the free STAC catalogue of Microsoft's Planetary Computer
 (`landsat-c2-l2`, `sentinel-2-l2a`); only the window over Dubai is downloaded. Landsat is processed for 2017–2026 as
-well (Landsat 7, 8 and 9): it gives the Landsat rows of `land_added.csv`, while the shoreline files of those years come
-from Sentinel-2.
+well (Landsat 7, 8 and 9). From 2017, the shoreline and the rows labelled `Sentinel-2` use the 10 m grid.
+At cells with fewer than three valid Sentinel-2 observations the standard build uses the same year's Landsat water
+frequency. Run Landsat first when rebuilding a year separately, as this fallback needs the Landsat cache.
 
 **1985 is missing.** The archive holds only two Landsat scenes of Dubai from 1985, both 85–98% cloud. No year is
 filled in or interpolated.
@@ -95,6 +96,15 @@ desert counts as land lost. The Creek extension and Dubai Water Canal zone is th
 into water. Each year is measured on its own grid (1984 on its 30 m grid), and the areas, not the pixels, are compared.
 
 `zone = all` is the whole study box.
+
+Each 30 m cell contributes 900 m² and each 10 m cell 100 m². We subtract the 1984 area in whole square
+metres before converting to km². We round each result once to two decimals, with exact ties going to
+the even hundredth. Subtracting two displayed areas can differ from the displayed change by 0.01 km².
+
+For example, the 10 m masks for the whole box contain 13,030,748 land cells in 2024 and 13,030,789 in
+2026. The table reports 1,303.07 and 1,303.08 km². The difference in the masks is 41 cells (0.0041 km²),
+well below the uncertainty at the water's edge. These figures cannot establish a physical gain of land.
+The previous table rounded first to three decimals and then to two, giving 1,303.08 km² for both years.
 
 **Naïa Island** is joined to the Jumeirah beach by a narrow neck. The edge of its zone runs across that neck, so the
 beach stays outside and the zone is open sea up to 2025. In 2026 it holds 1.07 km² of land on Landsat and 0.80 km² on
