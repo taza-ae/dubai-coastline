@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme-cover"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a>
+  <a href="https://taza.ae/open-data/dubai-coastline/"><img src="img/cover.png" alt="Dubai's coastline, year by year: the shoreline since 1984 as open vectors, and the land each island, port and canal added or took away. By Taza, taza.ae." width="100%"></a>
 </p>
 
 # Dubai's coastline, year by year
@@ -15,7 +15,7 @@ it is as lines and numbers you can map, measure and chart.
 
 [Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-coastline&utm_content=readme): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 
-**[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
+**[Trace the shoreline year by year](https://taza.ae/open-data/dubai-coastline/)** · **[Open the map of Dubai homes](https://taza.ae/)** · [Shorelines](coastline/) · [Land added](land_added.csv) · [Zones](zones.geojson) · [Scenes](scenes.csv) · [Method](METHOD.md) · [How to credit](#how-to-credit)
 
 **Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25318874) · [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-coastline) · [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-coastline) · [starter notebook](https://www.kaggle.com/code/tazaae/dubai-coastline-starter-notebook)
 
@@ -172,7 +172,7 @@ Yes. They are GeoJSON under CC BY 4.0; credit Taza and the imagery as [below](#h
 
 ## How to credit
 
-> Source: Taza (https://taza.ae), dubai-coastline
+> Source: Taza (https://taza.ae), dubai-coastline · [Interactive map](https://taza.ae/open-data/dubai-coastline/)
 
 and, as the imagery terms ask:
 
@@ -193,6 +193,7 @@ As BibTeX:
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/dubai-coastline}},
+  url          = {https://taza.ae/open-data/dubai-coastline/},
   doi          = {10.5281/zenodo.25318874},
   note         = {Source: Taza (https://taza.ae), dubai-coastline}
 }
